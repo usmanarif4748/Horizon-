@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — Horizon Technologies</title>
+  <meta name="description"
+    content="Get in touch with Horizon Technologies. Visit our store in Blue Area Islamabad, call us, or send us a message." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Tailwind for layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: { 50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857', 800: '#065f46', 900: '#064e3b' },
+            surface: { 50: '#fafafa', 100: '#f5f5f5', 200: '#e5e5e5', 300: '#d4d4d4', 400: '#a3a3a3', 500: '#737373', 600: '#525252', 700: '#404040', 800: '#262626', 900: '#171717' }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Contact info card hover */
+    .contact-info-card {
+      transition: all 0.3s ease;
+    }
+
+    .contact-info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .contact-info-card:hover .contact-icon {
+      background: #10b981;
+    }
+
+    .contact-info-card:hover .contact-icon svg {
+      stroke: white;
+      fill: none;
+    }
+
+    .contact-info-card:hover .contact-icon .fill-icon {
+      fill: white;
+      stroke: none;
+    }
+
+    /* Form input focus */
+    .contact-input {
+      transition: all 0.25s ease;
+    }
+
+    .contact-input:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    }
+
+    /* GET IN TOUCH button */
+    .btn-submit {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-submit:hover {
+      background: #059669 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.3);
+    }
+
+    /* Social icon hover */
+    .social-link {
+      transition: all 0.25s ease;
+    }
+
+    .social-link:hover {
+      color: #10b981;
+      transform: scale(1.15);
+    }
+
+    /* Store image hover */
+    .store-image {
+      transition: transform 0.5s ease;
+    }
+
+    .store-image:hover {
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======== TOP BAR ======== -->
+  <header class="top-bar" id="top-bar">
+    <div class="container top-bar__inner">
+      <!-- Categories dropdown -->
+      <div class="top-bar__categories" id="categories-dropdown">
+        <button class="top-bar__categories-btn" id="categories-btn" aria-expanded="false" aria-haspopup="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>Shop by Categories</span>
+          <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+        <div class="categories-menu" id="categories-menu" role="menu">
+          <a href="shop.html" class="categories-menu__item" role="menuitem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+            Gaming PCs
+          </a>
+          <a href="shop.html" class="categories-menu__item" role="menuitem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <rect x="8" y="8" width="8" height="8" rx="1" />
+            </svg>
+            Processors
+          </a>
+          <a href="shop.html" class="categories-menu__item" role="menuitem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="6" width="20" height="12" rx="2" />
+              <line x1="6" y1="10" x2="6" y2="14" />
+              <line x1="10" y1="10" x2="10" y2="14" />
+              <line x1="14" y1="10" x2="14" y2="14" />
+              <line x1="18" y1="10" x2="18" y2="14" />
+            </svg>
+            Graphics Cards
+          </a>
+          <a href="shop.html" class="categories-menu__item" role="menuitem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="4" y="6" width="16" height="12" rx="2" />
+              <line x1="8" y1="10" x2="8" y2="14" />
+              <line x1="12" y1="10" x2="12" y2="14" />
+              <line x1="16" y1="10" x2="16" y2="14" />
+            </svg>
+            RAM
+          </a>
+          <a href="shop.html" class="categories-menu__item" role="menuitem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="6" width="18" height="12" rx="3" />
+              <line x1="9" y1="6" x2="9" y2="18" />
+            </svg>
+            Storage / SSDs
+          </a>
+          <a href="shop.html" class="categories-menu__item" role="menuitem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+            Monitors
+          </a>
+          <a href="shop.html" class="categories-menu__item" role="menuitem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="7" width="20" height="10" rx="2" />
+              <line x1="7" y1="12" x2="10" y2="12" />
+              <line x1="14" y1="12" x2="17" y2="12" />
+            </svg>
+            Peripherals
+          </a>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="top-bar__search" id="search-wrapper">
+        <input type="text" class="search-input" id="search-input"
+          placeholder="Search for PC components, peripherals & more..." aria-label="Search products" />
+        <button class="search-btn" id="search-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Actions -->
+      <div class="top-bar__actions">
+        <a href="#" class="action-icon" id="action-account">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span class="action-label">Account</span>
+        </a>
+        <a href="#" class="action-icon" id="action-wishlist">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="action-label">Wishlist</span>
+        </a>
+        <a href="#" class="action-icon" id="action-cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="cart-badge" id="cart-count">0</span>
+          <span class="action-label">Cart</span>
+        </a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======== NAVIGATION BAR ======== -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo">
+        <img src="logo.png" alt="Horizon Technologies Logo" class="logo-img" />
+      </a>
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="index.html" class="navbar__link" id="nav-home">Home</a></li>
+        <li><a href="shop.html" class="navbar__link" id="nav-shop">Shop</a></li>
+        <li><a href="about.html" class="navbar__link" id="nav-about">About</a></li>
+        <li><a href="contact.html" class="navbar__link active" id="nav-contact">Contact Us</a></li>
+      </ul>
+      <a href="#" class="navbar__recently" id="recently-viewed">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        Recently Viewed
+      </a>
+    </div>
+  </nav>
+
+  <!-- ======== MOBILE NAV OVERLAY ======== -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+  <aside class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav__header">
+      <span class="logo-text">Horizon<strong>Technologies</strong></span>
+      <button class="mobile-nav__close" id="mobile-nav-close" aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <ul class="mobile-nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" style="color: var(--emerald-600); font-weight: 600;">Contact Us</a></li>
+    </ul>
+  </aside>
+
+  <!-- ════════════════════════════════════════════
+       MAIN CONTENT — CONTACT US
+       ════════════════════════════════════════════ -->
+  <main>
+
+    <!-- ══════ SECTION 1: HERO — Title & Address ══════ -->
+    <section class="py-16 md:py-24 bg-white fade-up" id="contact-hero">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1
+          class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-surface-900 leading-tight tracking-tight mb-6">
+          Contact us
+        </h1>
+        <p class="text-surface-500 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+          Unit#3, Rehman Plaza, 75 East Fazal-e-Haq Road, Block G G 7/3 Blue Area, Islamabad, 44000
+        </p>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <hr class="border-surface-200" />
+    </div>
+
+    <!-- ══════ SECTION 2: CONTACT INFO GRID ══════ -->
+    <section class="py-14 md:py-20 bg-white fade-up" id="contact-info">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- Customer Service -->
+          <div class="contact-info-card bg-white rounded-2xl p-8 text-center border border-surface-100" id="info-phone">
+            <div
+              class="contact-icon w-16 h-16 mx-auto mb-6 bg-surface-100 rounded-2xl flex items-center justify-center transition-all duration-300">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" class="text-surface-700">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-surface-900 mb-2">Customer Service</h3>
+            <a href="tel:+923006562064"
+              class="text-brand-600 font-semibold text-sm hover:text-brand-700 transition-colors">+92 300 656 2064</a>
+            <p class="text-surface-500 text-sm mt-2 leading-relaxed">Call us from 11am to 9pm</p>
+          </div>
+
+          <!-- Chat with us -->
+          <div class="contact-info-card bg-white rounded-2xl p-8 text-center border border-surface-100" id="info-chat">
+            <div
+              class="contact-icon w-16 h-16 mx-auto mb-6 bg-surface-100 rounded-2xl flex items-center justify-center transition-all duration-300">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" class="text-surface-700">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-surface-900 mb-2">Chat with us</h3>
+            <a href="#"
+              class="text-brand-600 font-semibold text-sm hover:text-brand-700 transition-colors">Live Chat</a>
+            <p class="text-surface-500 text-sm mt-2 leading-relaxed">Daily: 11am to 9pm</p>
+          </div>
+
+          <!-- Write to us -->
+          <div class="contact-info-card bg-white rounded-2xl p-8 text-center border border-surface-100" id="info-email">
+            <div
+              class="contact-icon w-16 h-16 mx-auto mb-6 bg-surface-100 rounded-2xl flex items-center justify-center transition-all duration-300">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" class="text-surface-700">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-surface-900 mb-2">Write to us</h3>
+            <a href="mailto:info@horizontech.pk"
+              class="text-brand-600 font-semibold text-sm hover:text-brand-700 transition-colors">info@horizontech.pk</a>
+            <p class="text-surface-500 text-sm mt-2 leading-relaxed">We'll reply within 24 hours</p>
+          </div>
+
+          <!-- Follow us -->
+          <div class="contact-info-card bg-white rounded-2xl p-8 text-center border border-surface-100" id="info-social">
+            <div
+              class="contact-icon w-16 h-16 mx-auto mb-6 bg-surface-100 rounded-2xl flex items-center justify-center transition-all duration-300">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round" class="text-surface-700">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-surface-900 mb-3">Follow us</h3>
+            <div class="flex items-center justify-center gap-4">
+              <!-- Facebook -->
+              <a href="#" aria-label="Facebook" class="social-link text-surface-500">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </a>
+              <!-- Instagram -->
+              <a href="#" aria-label="Instagram" class="social-link text-surface-500">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <!-- X (Twitter) -->
+              <a href="#" aria-label="X (Twitter)" class="social-link text-surface-500">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+                </svg>
+              </a>
+              <!-- YouTube -->
+              <a href="#" aria-label="YouTube" class="social-link text-surface-500">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29.04 29.04 0 0 0 1 11.75a29.04 29.04 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29.04 29.04 0 0 0 .46-5.33 29.04 29.04 0 0 0-.46-5.33z" />
+                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white" />
+                </svg>
+              </a>
+              <!-- TikTok -->
+              <a href="#" aria-label="TikTok" class="social-link text-surface-500">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <hr class="border-surface-200" />
+    </div>
+
+    <!-- ══════ SECTION 3: MESSAGE FORM ══════ -->
+    <section class="py-14 md:py-20 bg-white fade-up" id="contact-form-section">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-surface-900 tracking-tight">
+            Do you have some questions?
+          </h2>
+          <p class="text-surface-500 mt-3 text-base leading-relaxed">Fill in the form below and we'll get back to you
+            as soon as possible.</p>
+        </div>
+
+        <!-- Contact Form — Supabase ready (table: contact_inquiries) -->
+        <form id="contact-form" action="#" method="POST" class="space-y-6">
+
+          <!-- Name & Email row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="contact-name" class="block text-sm font-medium text-surface-700 mb-2">Name and
+                Surname</label>
+              <input type="text" id="contact-name" name="name" required placeholder="John Doe"
+                class="contact-input w-full h-12 px-4 rounded-xl border border-surface-200 bg-surface-50 text-sm text-surface-900 outline-none placeholder:text-surface-400" />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-sm font-medium text-surface-700 mb-2">Email</label>
+              <input type="email" id="contact-email" name="email" required placeholder="john@example.com"
+                class="contact-input w-full h-12 px-4 rounded-xl border border-surface-200 bg-surface-50 text-sm text-surface-900 outline-none placeholder:text-surface-400" />
+            </div>
+          </div>
+
+          <!-- Subject -->
+          <div>
+            <label for="contact-subject" class="block text-sm font-medium text-surface-700 mb-2">Subject</label>
+            <input type="text" id="contact-subject" name="subject" required placeholder="How can we help?"
+              class="contact-input w-full h-12 px-4 rounded-xl border border-surface-200 bg-surface-50 text-sm text-surface-900 outline-none placeholder:text-surface-400" />
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="contact-message" class="block text-sm font-medium text-surface-700 mb-2">Message</label>
+            <textarea id="contact-message" name="message" required rows="6"
+              placeholder="Write your message here..."
+              class="contact-input w-full px-4 py-3 rounded-xl border border-surface-200 bg-surface-50 text-sm text-surface-900 outline-none resize-vertical placeholder:text-surface-400"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="text-center pt-2">
+            <button type="submit" id="contact-submit"
+              class="btn-submit inline-flex items-center justify-center gap-2 px-10 py-4 bg-surface-900 text-white rounded-full font-semibold text-sm tracking-widest uppercase">
+              GET IN TOUCH
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Divider -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <hr class="border-surface-200" />
+    </div>
+
+    <!-- ══════ SECTION 4: GOOGLE MAP ══════ -->
+    <section class="fade-up" id="contact-map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3318.57245842813!2d73.0645!3d33.7128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDQyJzQ2LjEiTiA3M8KwMDMnNTIuMiJF!5e0!3m2!1sen!2spk!4v1620000000000"
+        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade" title="Google Map — Blue Area, Islamabad"
+        class="w-full"></iframe>
+    </section>
+
+    <!-- ══════ SECTION 5: STORE SHOWCASE ══════ -->
+    <section class="py-14 md:py-20 bg-white fade-up" id="contact-store">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-surface-900 tracking-tight">
+            Stores Located at Blue Area Islamabad
+          </h2>
+        </div>
+
+        <!-- Store Image -->
+        <div class="rounded-2xl overflow-hidden shadow-xl mb-10">
+          <img src="images/store-front.png" alt="Horizon Technologies Premium Computer Store — Blue Area, Islamabad"
+            class="w-full h-auto object-cover store-image" />
+        </div>
+
+        <!-- Store Footer Info -->
+        <div class="text-center space-y-3">
+          <p class="text-surface-600 text-base leading-relaxed">
+            Unit#3, Rehman Plaza, 75 East Fazal-e-Haq Road, Block G G 7/3 Blue Area, Islamabad, 44000
+          </p>
+          <a href="tel:+923006562064"
+            class="inline-flex items-center gap-2 text-surface-900 font-bold text-lg hover:text-brand-600 transition-colors">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            +92 300 656 2064
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════
+       NEWSLETTER SECTION
+       ══════════════════════════════════════════════ -->
+  <section class="bg-surface-50 py-12 md:py-16 border-t border-surface-200 fade-up">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="max-w-md text-center md:text-left">
+        <h2 class="text-2xl font-bold text-surface-900 tracking-tight">Join our newsletter</h2>
+        <p class="text-surface-500 mt-2 text-sm leading-relaxed">Get recommendations, tips, updates, promotions and
+          more
+          directly to your inbox.</p>
+      </div>
+      <form class="w-full max-w-md flex flex-col sm:flex-row gap-3" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Enter your email address" required
+          class="flex-1 h-12 px-4 rounded-xl border border-surface-200 bg-white text-sm focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition-all duration-200" />
+        <button type="submit"
+          class="h-12 px-8 rounded-xl bg-brand-500 text-white font-semibold hover:bg-brand-600 transition-colors duration-200 flex-shrink-0">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       MAIN FOOTER
+       ══════════════════════════════════════════════ -->
+  <footer class="bg-surface-900 text-surface-400 pt-16 pb-8 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- 5 Columns Layout -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-12 mb-16">
+
+        <!-- Col 1: Shopping -->
+        <div>
+          <h3 class="text-white font-semibold tracking-wide uppercase mb-5 text-xs">Shopping</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="hover:text-white transition-colors">Wishlist</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Shop by Brand</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Information -->
+        <div>
+          <h3 class="text-white font-semibold tracking-wide uppercase mb-5 text-xs">Information</h3>
+          <ul class="space-y-3">
+            <li><a href="about.html" class="hover:text-white transition-colors">About us</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Help / FAQ</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Shipping Policy</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Returns</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Account -->
+        <div>
+          <h3 class="text-white font-semibold tracking-wide uppercase mb-5 text-xs">Account</h3>
+          <ul class="space-y-3">
+            <li><a href="#" class="hover:text-white transition-colors">Cart</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">My account</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">My orders</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Wishlist</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Address -->
+        <div class="col-span-2 md:col-span-1 lg:col-span-1">
+          <h3 class="text-white font-semibold tracking-wide uppercase mb-5 text-xs">Location</h3>
+          <address class="not-italic leading-relaxed mb-3">
+            Horizon Technologies<br />
+            Blue Area, Islamabad<br />
+            Pakistan
+          </address>
+          <a href="#contact-map"
+            class="text-brand-400 hover:text-brand-300 transition-colors inline-flex items-center gap-1.5 font-medium">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            Show on map
+          </a>
+        </div>
+
+        <!-- Col 5: Contact -->
+        <div class="col-span-2 md:col-span-2 lg:col-span-1">
+          <h3 class="text-white font-semibold tracking-wide uppercase mb-5 text-xs">Contact Us</h3>
+          <div class="space-y-4">
+            <div>
+              <p class="text-xs text-surface-500 mb-1">Customer Support</p>
+              <a href="tel:+923006562064"
+                class="text-lg font-bold text-white hover:text-brand-400 transition-colors">+92 300 656 2064</a>
+            </div>
+            <div>
+              <p class="text-xs text-surface-500 mb-1">Working Hours</p>
+              <p>Mon - Sat, 11:00 AM - 9:00 PM</p>
+              <p>Sunday Closed</p>
+            </div>
+            <a href="mailto:info@horizontech.pk"
+              class="text-brand-400 hover:text-brand-300 transition-colors">info@horizontech.pk</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 border-t border-surface-800 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <p class="text-surface-500 text-xs text-center lg:text-left leading-relaxed">Copyright &copy; 2026 Horizon
+          Technologies. All Rights Reserved.</p>
+
+        <div class="flex flex-col sm:flex-row items-center gap-6">
+          <!-- Payment Methods -->
+          <div class="flex items-center gap-2">
+            <div
+              class="w-10 h-6 bg-surface-800 rounded flex items-center justify-center text-[7px] font-bold text-surface-400">
+              VISA</div>
+            <div
+              class="w-10 h-6 bg-surface-800 rounded flex items-center justify-center text-[7px] font-bold text-surface-400">
+              MC</div>
+            <div
+              class="w-10 h-6 bg-surface-800 rounded flex items-center justify-center text-[7px] font-bold text-surface-400">
+              UNION</div>
+            <div
+              class="w-10 h-6 bg-surface-800 rounded flex items-center justify-center text-[7px] font-bold text-surface-400">
+              AMEX</div>
+          </div>
+
+          <!-- Social Icons -->
+          <div class="flex items-center gap-4">
+            <a href="#" aria-label="Facebook" class="text-surface-500 hover:text-white transition-colors">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="X (Twitter)" class="text-surface-500 hover:text-white transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="text-surface-500 hover:text-white transition-colors">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a href="#" aria-label="YouTube" class="text-surface-500 hover:text-white transition-colors">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29.04 29.04 0 0 0 1 11.75a29.04 29.04 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29.04 29.04 0 0 0 .46-5.33 29.04 29.04 0 0 0-.46-5.33z" />
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="white" />
+              </svg>
+            </a>
+            <a href="#" aria-label="TikTok" class="text-surface-500 hover:text-white transition-colors">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════
+       FLOATING WHATSAPP BUTTON
+       ══════════════════════════════════════════════ -->
+  <a href="https://wa.me/923006562064" target="_blank" rel="noopener noreferrer"
+    class="fixed bottom-6 right-6 z-40 bg-[#25D366] text-white p-4 rounded-full shadow-lg shadow-[#25d366]/30 hover:scale-110 hover:shadow-xl hover:shadow-[#25d366]/40 transition-all duration-300 group flex items-center justify-center fade-up"
+    aria-label="Contact us on WhatsApp">
+
+    <!-- Tooltip -->
+    <span
+      class="absolute right-full mr-4 whitespace-nowrap bg-white text-surface-900 text-sm font-semibold px-4 py-2 rounded-xl shadow-[0_4px_20px_-4px_rgba(0,0,0,0.15)] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2">
+      <span class="block w-2 h-2 rounded-full bg-[#25D366] animate-pulse"></span>
+      How can I help you?
+      <span class="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 bg-white rotate-45"></span>
+    </span>
+
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
+    </svg>
+  </a>
+
+  <!-- ══════ JavaScript — Scroll animations + interactions ══════ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ---------- Fade-up on scroll ----------
+      const fadeEls = document.querySelectorAll('.fade-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      fadeEls.forEach(el => observer.observe(el));
+
+      // ---------- Mobile Nav ----------
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      const overlay = document.getElementById('mobile-nav-overlay');
+      const closeBtn = document.getElementById('mobile-nav-close');
+
+      function toggleMobileNav() {
+        const open = mobileNav.classList.toggle('open');
+        overlay.classList.toggle('show', open);
+        menuBtn.classList.toggle('active', open);
+        menuBtn.setAttribute('aria-expanded', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      menuBtn?.addEventListener('click', toggleMobileNav);
+      closeBtn?.addEventListener('click', toggleMobileNav);
+      overlay?.addEventListener('click', toggleMobileNav);
+
+      // ---------- Categories Dropdown ----------
+      const catBtn = document.getElementById('categories-btn');
+      const catMenu = document.getElementById('categories-menu');
+      catBtn?.addEventListener('click', () => {
+        const open = catMenu.classList.toggle('open');
+        catBtn.setAttribute('aria-expanded', open);
+      });
+      document.addEventListener('click', (e) => {
+        if (!catBtn?.contains(e.target) && !catMenu?.contains(e.target)) {
+          catMenu?.classList.remove('open');
+          catBtn?.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // ---------- Contact Form (Supabase-ready) ----------
+      const form = document.getElementById('contact-form');
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const formData = {
+          name: document.getElementById('contact-name').value,
+          email: document.getElementById('contact-email').value,
+          subject: document.getElementById('contact-subject').value,
+          message: document.getElementById('contact-message').value,
+          created_at: new Date().toISOString()
+        };
+
+        // Supabase DB Insertion
+        const SUPABASE_URL = 'https://ggnbxsumzqicwjlqeimm.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_Fx704EQjL-lWexJHMEFSrA_MX2xmP-1';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const { data, error } = await supabase.from('contact_inquiries').insert([formData]);
+        if (error) { console.error(error); alert('Something went wrong. Please try again.'); return; }
+
+        // Success feedback
+        const btn = document.getElementById('contact-submit');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          MESSAGE SENT!
+        `;
+        btn.style.background = '#059669';
+        form.reset();
+
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.style.background = '';
+        }, 3000);
+      });
+    });
+  </script>
+
+</body>
+
+</html>
